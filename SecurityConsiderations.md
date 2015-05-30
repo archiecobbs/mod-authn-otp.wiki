@@ -9,7 +9,7 @@ The security of one-time passwords themselves is well understood; see [RFC 4226]
 
 On the other hand, the _lack_ of security in HTTP basic authentication is also well understood (your password is sent across the network unencrypted). At least, we can state that using one-time passwords for HTTP basic authentication is definitely better than using a static username/password pair with HTTP basic authentication.
 
-HTTP digest authentication is much more secure that HTTP basic authentication, but itself has important limitations when used with **mod\_authn\_otp**; see [DigestAuthentication](DigestAuthentication.md) for details.
+HTTP digest authentication is much more secure that HTTP basic authentication, but itself has important limitations when used with **mod\_authn\_otp**; see [DigestAuthentication](DigestAuthentication) for details.
 
 Here are some other factors that affect security. Each server administrator will have to decide for themselves what is adequate.
 
@@ -29,7 +29,7 @@ More subtly, the use of PINs helps prevent denial-of-service attacks. This is be
 
 Many software tokens themselves require the users to enter a PIN to generate a new one-time password. While this increases security, it's not a substitute for requiring the PIN to be entered as part of the HTTP password.
 
-For best security, don't store your PINs in the [UsersFile](UsersFile.md) directly. Instead, set them to `+` and configure an `OTPAuthPINAuthProvider` (see [Configuration](Configuration.md) for details).
+For best security, don't store your PINs in the [UsersFile](UsersFile) directly. Instead, set them to `+` and configure an `OTPAuthPINAuthProvider` (see [Configuration](Configuration) for details).
 
 ## Logout
 

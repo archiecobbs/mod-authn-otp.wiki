@@ -45,4 +45,4 @@ When doing HTTP basic authentication, **mod\_authn\_otp** will accept either the
 
 ## External PIN verification
 
-Digest authentication is not compatible with external PIN verification. Users whose PINs are set to `+` in the [UsersFile](UsersFile.md) will not be able to authenticate using digest authentication.
+Digest authentication is not compatible with external PIN verification. Users whose PINs are set to `+` in the [UsersFile](UsersFile) will not be able to authenticate using digest authentication.

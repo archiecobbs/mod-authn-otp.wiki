@@ -47,9 +47,9 @@ Note the idea of being "logged in" is only how it appears, as there is really no
 
 As such, with HTTP authentication there is also no way to manually "logout". Your browser simply remains logged in until the maximum linger time is reached. However, you can also create the illusion of logging out by returning a `401 Unauthorized` error (e.g., from a PHP script). This will cause the browser to "forget" the current password and start prompting the user for a new one.
 
-This all works fine for HTTP basic authentication. However, due to the design of the Apache web server, digest authentication has some limitations and **using digest authentication with event based tokens is not recommended**; see [DigestAuthentication](DigestAuthentication.md) for more information.
+This all works fine for HTTP basic authentication. However, due to the design of the Apache web server, digest authentication has some limitations and **using digest authentication with event based tokens is not recommended**; see [DigestAuthentication](DigestAuthentication) for more information.
 
-See [SecurityConsiderations](SecurityConsiderations.md) for more information about security aspects. See [Tokens](Tokens.md) for information about the tokens themselves.
+See [SecurityConsiderations](SecurityConsiderations) for more information about security aspects. See [Tokens](Tokens) for information about the tokens themselves.
 
 ## Using PINs
 

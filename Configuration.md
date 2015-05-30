@@ -26,11 +26,11 @@ For digest authentication, you'd do something like this:
     # other options...
 </Directory>
 ```
-(but **see the [DigestAuthentication](DigestAuthentication.md) wiki page for limitations of OTP when used with digest authentication**)
+(but **see the [DigestAuthentication](DigestAuthentication) wiki page for limitations of OTP when used with digest authentication**)
 
 Next, sprinkle in whatever additional usual Apache configuration directives you want.
 
-Note that the number of digits in a one-time password and the length of a single timer interval (for time based tokens) is configured in the [UsersFile](UsersFile.md) on a per-token basis.
+Note that the number of digits in a one-time password and the length of a single timer interval (for time based tokens) is configured in the [UsersFile](UsersFile) on a per-token basis.
 
 ## Configuring mod\_authn\_otp
 
@@ -54,7 +54,7 @@ This directive configures the **users file** which is plain text file that funct
 
 The system file permissions assigned to this file and its containing directory are important for proper operation. In order to function correctly, the Apache server must have permission to create files in the same directory as this file, and to delete (overwrite) this file with an updated copy.
 
-See the [UsersFile](UsersFile.md) wiki page for more information about its format and required permissions.
+See the [UsersFile](UsersFile) wiki page for more information about its format and required permissions.
 
 ### OTPAuthMaxOffset
 
@@ -64,7 +64,7 @@ For time based tokens, this is the maximum number of time intervals that the ser
 
 The default value for this directive is 4.
 
-See [OneTimePasswords](OneTimePasswords.md) for more details about synchronization.
+See [OneTimePasswords](OneTimePasswords) for more details about synchronization.
 
 ### OTPAuthMaxLinger
 
@@ -74,7 +74,7 @@ The default value for this directive is 600 seconds, i.e., ten minutes. This is 
 
 Note that this is _not_ an idle time. It doesn't matter how active (or inactive) the user is during this time: the timer starts counting from the time the one-time password is first used and then continues to count up toward the limit. Once the linger time expires, the previously used one-time password is no longer accepted.
 
-See [OneTimePasswords](OneTimePasswords.md) for more details about why a linger time is required for HTTP authentication.
+See [OneTimePasswords](OneTimePasswords) for more details about why a linger time is required for HTTP authentication.
 
 ### OTPAuthLogoutOnIPChange
 
@@ -88,11 +88,11 @@ This configuration directive is supported in versions 1.1.2 or later of **mod\_a
 
 ### OTPAuthPINAuthProvider
 
-This directive configures the [authentication provider](http://httpd.apache.org/docs/2.4/howto/auth.html) list for external PIN verification. External PIN verification applies to any user who's PIN is set to `+` in the [UsersFile](UsersFile.md).
+This directive configures the [authentication provider](http://httpd.apache.org/docs/2.4/howto/auth.html) list for external PIN verification. External PIN verification applies to any user who's PIN is set to `+` in the [UsersFile](UsersFile).
 
-**Note:** External PIN verification is not compatible with digest authentication or MOTP tokens. Users whose PINs are set to `+` in the [UsersFile](UsersFile.md) will not be able to authenticate using digest authentication or MOTP tokens.
+**Note:** External PIN verification is not compatible with digest authentication or MOTP tokens. Users whose PINs are set to `+` in the [UsersFile](UsersFile) will not be able to authenticate using digest authentication or MOTP tokens.
 
-For example, to have all your PINs stored in `htpasswd`-style encrypted form in the file `/etc/pins` instead of in plaintext in the [UsersFile](UsersFile.md), you set all the PINs to `+` in the [UsersFile](UsersFile.md), and then configure Apache like this:
+For example, to have all your PINs stored in `htpasswd`-style encrypted form in the file `/etc/pins` instead of in plaintext in the [UsersFile](UsersFile), you set all the PINs to `+` in the [UsersFile](UsersFile), and then configure Apache like this:
 ```
 <Directory "/protected/stuff">
     AuthType                basic
@@ -143,7 +143,7 @@ This directive sets a limit on how many consecutive incorrectly submitted OTP va
 
 Note that this limit applies to incorrect OTP values, not incorrect PIN values. When an incorrect PIN is submitted, we never get as far as checking the OTP. So necessarily, all attempts that count against this limit have a correct PIN. For example, this could happen in a situation where an attacker knows (or has guessed) the user's PIN, but does not have access to the user's token.
 
-Look in the Apache server error log for a message at level `NOTICE` of the form `user "fred" has reached the maximum wrong OTP limit` to detect a lockout situation. When an account is locked out, a manual edit of the [UsersFile](UsersFile.md) is required to unlock it: simply delete the sixth and subsequent fields for that user.
+Look in the Apache server error log for a message at level `NOTICE` of the form `user "fred" has reached the maximum wrong OTP limit` to detect a lockout situation. When an account is locked out, a manual edit of the [UsersFile](UsersFile) is required to unlock it: simply delete the sixth and subsequent fields for that user.
 
 The default value for this directive is zero, which means this check is disabled.
 

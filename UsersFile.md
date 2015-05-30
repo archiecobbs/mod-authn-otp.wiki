@@ -4,7 +4,7 @@ The users file contains the secret information about users, PINs, and token keys
 
 You will need to create this file manually and be sure to set the permissions correctly (see below). Each line defines one user+token combination. Currently a user may only have a single associated token.
 
-Users may have an arbitrary length PIN, or a dash ("-") for no PIN, or a plus ("+") if the PIN is verified externally using the configured `OTPAuthPINAuthProvider` list (see [Configuration](Configuration.md) for details on external PIN verification). It is strongly recommended to set all PIN's to a plus sign and configure a `OTPAuthPINAuthProvider` for PIN verification.
+Users may have an arbitrary length PIN, or a dash ("-") for no PIN, or a plus ("+") if the PIN is verified externally using the configured `OTPAuthPINAuthProvider` list (see [Configuration](Configuration) for details on external PIN verification). It is strongly recommended to set all PIN's to a plus sign and configure a `OTPAuthPINAuthProvider` for PIN verification.
 
 When a user has a PIN, it must precede the one-time password in the HTTP password field. For example, if a user has PIN "1234" and the token generates the one-time password of "567890", then the user must enter "1234567890" as their password for HTTP authentication.
 
@@ -12,7 +12,7 @@ Tokens must be configured as event tokens or time tokens and of course the token
 
 For time based tokens, the length of a single time interval is specified as part of the token type (see below).
 
-See [OneTimePasswords](OneTimePasswords.md) and [Tokens](Tokens.md) for more information about how one-time passowords and tokens work.
+See [OneTimePasswords](OneTimePasswords) and [Tokens](Tokens) for more information about how one-time passowords and tokens work.
 
 ## Permissions
 
