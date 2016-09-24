@@ -185,6 +185,6 @@ Here is an example configuration for OTP and htpasswd verification:
 
   # Configure request proxying to backend service
   ProxyPass http://backend.internal/
-</Location
+</Location>
 ```
 This configuration directive is supported in versions 1.2.0 or later of **mod\_authn\_otp**.
