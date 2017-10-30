@@ -187,4 +187,4 @@ Here is an example configuration for OTP and htpasswd verification:
   ProxyPass http://backend.internal/
 </Location>
 ```
-This configuration directive is supported in versions 1.2.0 or later of **mod\_authn\_otp**.
+This configuration directive is supported in versions 1.1.8 or later of **mod\_authn\_otp**.

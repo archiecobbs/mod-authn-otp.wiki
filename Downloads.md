@@ -1,9 +1,10 @@
-The current release of **mod-authn-otp** is version **1.1.7** and is available here:
+The current release of **mod-authn-otp** is version **1.1.8** and is available here:
 
-  * [mod\_authn\_otp-1.1.7.tar.gz](https://s3.amazonaws.com/archie-public/mod-authn-otp/mod_authn_otp-1.1.7.tar.gz)
+  * [mod\_authn\_otp-1.1.8.tar.gz](https://s3.amazonaws.com/archie-public/mod-authn-otp/mod_authn_otp-1.1.8.tar.gz)
 
 You can download older **mod-authn-otp** releases here:
 
+  * [mod\_authn\_otp-1.1.7.tar.gz](https://s3.amazonaws.com/archie-public/mod-authn-otp/mod_authn_otp-1.1.7.tar.gz)
   * [mod\_authn\_otp-1.1.6.tar.gz](https://s3.amazonaws.com/archie-public/mod-authn-otp/mod_authn_otp-1.1.6.tar.gz)
   * [mod\_authn\_otp-1.1.5.tar.gz](https://s3.amazonaws.com/archie-public/mod-authn-otp/mod_authn_otp-1.1.5.tar.gz)
   * [mod\_authn\_otp-1.1.4.tar.gz](https://s3.amazonaws.com/archie-public/mod-authn-otp/mod_authn_otp-1.1.4.tar.gz)
