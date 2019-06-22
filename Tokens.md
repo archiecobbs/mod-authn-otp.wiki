@@ -14,18 +14,14 @@ Perhaps over time this "stay proprietary" strategy will evolve away, as it has d
 
 In the meantime, when you call a vendor to inquire, tell them that you are using the open-source authentication solution **mod\_authn\_otp** and that you require token keys.
 
-### Hardware Tokens
-
-  * [Gooze](http://www.gooze.eu/) sells the [c100 event based](http://www.gooze.eu/otp-c100-token-event-based) and the [c200 time based](http://www.gooze.eu/otp-c200-token-time-based) tokens which are compatible and have been tested. Note: The c200 should be configured for a 60 second interval. Gooze also has a [HOWTO document](http://www.gooze.eu/howto/feitian-oath-tokens-integration-howto/apache2-mod-authn-otp).
-  * [Authenex's A-Key 3600](http://www.authworks.com/authenex-akey-3600.asp) is compatible and has been successfully tested.
-  * [Aladdin's eToken PASS](http://www.aladdin.com/etoken/devices/pass.aspx) should work according to the description but has not actually been tested.
-  * [Gemalto's Ezio](http://onlinenoram.gemalto.com/) time-based tokens should work but have not been tested.
-  * The [YubiKey](http://www.yubico.com/yubikey) supports multiple authentication schemes, is OATH compatible, and has been tested.
-
 ### Software Tokens
 
-  * [OATH Token](https://github.com/archiecobbs/oathtoken) is a fully configurable iPhone software token app written by the author of this project.
-  * [Google Authenticator](http://code.google.com/p/google-authenticator/) runs on Andriod, iOS, and Blackberry. Time-based authentication must use 30 second intervals. Use [this page](https://www.cnysupport.com/index.php/free-stuff/using-google-authenticator-with-apache-mod_authn_otp) to auto-generate `users.txt` lines and QR-codes; or, use [this page](http://darkfader.net/toolbox/convert/) to convert between hexadecimal and the Base-32 key encoding required by this app.
-  * [Nordic Edge's Pledge](http://www.securethecloud.com/mobile-client-pledge/) is an event based software token that runs on the iPhone and cell phones. Follow the instructions for a free profile, then enter the token key into your **mod\_authn\_otp** users file.
+  * [Google Authenticator](http://code.google.com/p/google-authenticator/) runs on Andriod, iOS, and Blackberry. Time-based authentication must use 30 second intervals. You can use the included [GenOTPURL](GenOTPURL) utility to generate URL's for this app.
   * [Mobile-OTP on the iPhone](http://itunes.apple.com/WebObjects/MZStore.woa/wa/viewSoftware?id=318414073&mt=8) is an iPhone app implementing the older [Mobile-OTP](http://motp.sourceforge.net/) algorithm.
   * [Android Token](https://github.com/markmcavoy/androidtoken) is an OATH token app for Android devices.
+
+### Hardware Tokens
+
+  * [Authenex's A-Key 3600](http://www.authworks.com/authenex-akey-3600-3610.asp) is compatible and has been successfully tested.
+  * [Gemalto's Ezio](http://onlinenoram.gemalto.com/) time-based tokens should work but have not been tested.
+  * The [YubiKey](http://www.yubico.com/yubikey) supports multiple authentication schemes, is OATH compatible, and has been tested.
