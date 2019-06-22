@@ -1,4 +1,12 @@
-The **mod-authn-otp** distribution includes a command line utility called **genotpurl** which generates URLs for the Google Authenticator app. The man page is reproduced here:
+The **mod-authn-otp** distribution includes a command line utility called **genotpurl** which generates URLs for the Google Authenticator app.
+
+A convenient and fairly easy way to distribute these URL's is to text them to the recipient. Once they have installed the Google Authenticator app on their phones, they can then simply click on the received URL to install the token into the app. You should also ask the recipient to delete the text from their phones once they've installed the token.
+
+An even more secure alternative is to print the URL as a QR code on paper, use the app to load the token from the QR code, and then destroy the piece of paper.
+
+The **genotpurl** utility was added in **mod-authn-otp** version **1.1.9**.
+
+The man page is reproduced here:
 ```
 GENOTPURL(1)                BSD General Commands Manual                GENOTPURL(1)
 
