@@ -14,8 +14,8 @@ NAME
      genotpurl -- Generate Google Authenticator URLs
 
 SYNOPSIS
-     genotpurl -I issuer -L label [-k key] [-i] [-c counter] [-d num-digits]
-               [-p period]
+     genotpurl -I issuer -L label [-k key] [-K keylen] [-i] [-c counter]
+               [-d num-digits] [-p period]
 
 DESCRIPTION
      genotpurl is a utility for generating URLs for the Google Authenticator cell
@@ -51,6 +51,8 @@ OPTIONS
 
              If no key is given, genotpurl generates a random key and prints it to
              standard output.
+
+     -K      Specify generated key length.  Ignored if -k is also specified.
 
      -L      Specify token label (e.g., "user@example.com")
 

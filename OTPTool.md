@@ -7,15 +7,15 @@ NAME
      otptool -- HOTP/OATH one-time password utility
 
 SYNOPSIS
-     otptool [-fht] [-c counter] [-d #digits] [-i secs] [-m PIN] [-w num] key
+     otptool [-Ffht] [-c counter] [-d #digits] [-i secs] [-m PIN] [-w num] key
              [password]
 
 DESCRIPTION
      otptool is a utility for generating, verifying, and synchronizing one-time
      passwords created using the HOTP/OATH algorithm defined by RFC 4226.
 
-     The key is the token's binary secret key and is specified as a hexadecimal
-     string.
+     The key is the token's binary secret key and may be specified on the command
+     line as a hexadecimal string, or read from a file using the -F or -f flag.
 
      If no password is given, otptool generates the one-time password corresponding
      to the given key and target counter value and prints to standard output the
@@ -46,8 +46,9 @@ OPTIONS
              the default value is the length of password, if given, or else six if
              not.
 
-     -f      Read the key from the file named key instead of parsing key as a hexa-
-             decimal string.
+     -F      Read the key as a hexadecimal string from the file named key.
+
+     -f      Read the key in raw, binary format from the file named key.
 
      -h      Print the usage message and exit successfully.
 
