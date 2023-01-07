@@ -95,7 +95,7 @@ SEE ALSO
      Mobile-OTP: Mobile One Time Passwords, http://motp.sourceforge.net/.
 
 AUTHOR
-     Archie L. Cobbs <archie@dellroad.org>
+     Archie L. Cobbs <archie.cobbs@gmail.com>
 
 BSD                                June 21, 2008                                BSD
 ```

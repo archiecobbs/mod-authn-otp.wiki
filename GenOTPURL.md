@@ -20,16 +20,18 @@ SYNOPSIS
 DESCRIPTION
      genotpurl is a utility for generating URLs for the Google Authenticator cell
      phone app, which generates one-time passwords compatible with the HOTP/OATH
-     algorithm defined by RFC 4226.  When such and URL is clicked on a cell phone,
-     the token is automatically installed into the Google Authenticator app. This
-     is a convenient way to deploy such tokens.
+     algorithm defined by RFC 4226.  When an URL is processed by the Google Authen-
+     ticator app, the corresponding secure token is automatically installed into
+     the app.
 
      The issuer and label are required; these strings are displayed in the app
      along with the current token value.
 
      The key is the token's binary secret key and is specified as a hexadecimal
      string.  If no key is given, genotpurl generates a random key and prints it to
-     standard output.
+     standard error; this key must then be installed into the server application
+     that verifies the one-time passwords and associated with the user who will be
+     using the secure token.
 
      The -i, -c, -d, and -p flags allow creation of non-standard tokens, but these
      may not be supported by Google Authenticator.
@@ -59,7 +61,14 @@ OPTIONS
      -p      Specify the length of a single time interval in seconds.  The default
              value is 30 seconds.  Ignored if -i is given.
 
+EXAMPLES
+     To generate a new secure token and generate the corresponding QR code:
+
+     genotpurl -I "Acme, Inc" -L user@acme.com | qrencode -s 6 -o qrcode.png
+
 SEE ALSO
+     qrencode(1)
+
      mod_authn_otp: Apache module for one-time password authentication,
      https://github.com/archiecobbs/mod-authn-otp.
 
@@ -70,7 +79,7 @@ SEE ALSO
      https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=en_US.
 
 AUTHOR
-     Archie L. Cobbs <archie@dellroad.org>
+     Archie L. Cobbs <archie.cobbs@gmail.com>
 
 BSD                                July 21, 2018                                BSD
 ```
