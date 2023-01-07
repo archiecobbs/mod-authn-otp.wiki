@@ -1,6 +1,6 @@
 ## Overview
 
-The users file contains the secret information about users, PINs, and token keys on the server. It's location is configured via the `OTPAuthUsersFile` directive. This file is updated (rewritten) whenever the server needs to save new information. Therefore, you should only edit it when the server is stopped (or no authentication is occurring).
+The users file contains the secret information about users, PINs, and token keys on the server. It's location is configured via the `OTPAuthUsersFile` directive. This file is updated (rewritten) whenever the server needs to save new information. Therefore, you should only edit it using the [OTPLock](OTPLock) utility, or when the server is stopped (or no authentication is occurring).
 
 You will need to create this file manually and be sure to set the permissions correctly (see below). Each line defines one user+token combination. Currently a user may only have a single associated token.
 
