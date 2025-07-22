@@ -16,7 +16,7 @@ In the meantime, when you call a vendor to inquire, tell them that you are using
 
 ### Software Tokens
 
-  * [Google Authenticator](http://code.google.com/p/google-authenticator/) runs on Andriod, iOS, and Blackberry. Time-based authentication must use 30 second intervals. You can use the included [GenOTPURL](GenOTPURL) utility to generate URL's for this app.
+  * [Google Authenticator](https://apps.apple.com/us/app/google-authenticator/id388497605) runs on Andriod, iOS, and Blackberry. Time-based authentication must use 30 second intervals. You can use the included [GenOTPURL](GenOTPURL) utility to generate URL's for this app.
   * [Mobile-OTP on the iPhone](http://itunes.apple.com/WebObjects/MZStore.woa/wa/viewSoftware?id=318414073&mt=8) is an iPhone app implementing the older [Mobile-OTP](http://motp.sourceforge.net/) algorithm.
   * [Android Token](https://github.com/markmcavoy/androidtoken) is an OATH token app for Android devices.
 

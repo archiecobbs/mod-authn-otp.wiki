@@ -21,6 +21,8 @@ Therefore, it is recommended that when a non-zero maximum linger time is configu
 
 It is also recommeded to set the `OTPAuthLogoutOnIPChange` directive to `On` in all cases unless it causes problems.
 
+As an alternative to a linger time, you can use an idle time instead, but this is somewhat less secure because with frequent enough access it will never force a reauthentication.
+
 ## PINs
 
 The use of PINs is strongly suggested; without them you only have "one-factor" authentication. Note that user PINs don't have to be numeric; any whitespace-free password can be used as a PIN.
@@ -33,7 +35,7 @@ For best security, don't store your PINs in the [UsersFile](UsersFile) directly.
 
 ## Logout
 
-Since HTTP authentication is essentially stateless, there's no actual "login" process. Each HTTP request requires its own authentication. Similarly, there is also no "logout" process. In other words, there is no way for the user or the server to force a "logout" of the user's browser, because the browser is never "logged in". With **mod\_authn\_otp**, the "logout" happens exactly when the maximum linger time is reached.
+Since HTTP authentication is essentially stateless, there's no actual "login" process. Each HTTP request requires its own authentication. Similarly, there is also no "logout" process. In other words, there is no way for the user or the server to force a "logout" of the user's browser, because the browser is never "logged in". With **mod\_authn\_otp**, the "logout" happens exactly when the maximum linger time (or idle time) is reached.
 
 Actually, in practice there is a way for the server to "logout" the user: by returning a 401 Unauthorized HTTP error code. This will cause the brower to "forget" the username/password pair that it has been using and prompt for a new one. However, this would have to be done at the script level (e.g., via PHP script). Also, this only "logs out" that user's browser. An attacker who was able to use the same one-time password from a different browser within the maximum linger time would still be able to get in.
 

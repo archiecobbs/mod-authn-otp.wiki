@@ -31,6 +31,8 @@ When **mod\_authn\_otp** has to "guess" the expected counter value for digest au
 
 However, for time based tokens the problem self-corrects eventually. For event-based tokens, the user has probably tried several times to login and pushed the token's current counter value even farther away from the server's.
 
+If you are using an idle time instead of a linger time (i.e., `OTPAuthMaxIdle` instead of `OTPAuthMaxLinger`), then that value is used instead.
+
 Another reason **digest authentication with event-based tokens is not recommended**.
 
 ## Auto-Synchronization

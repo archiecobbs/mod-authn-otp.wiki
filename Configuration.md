@@ -41,6 +41,7 @@ Finally, configure the **mod\_authn\_otp** specific directives:
 | **OTPAuthUsersFile** | File     |  _N/A_      | Yes           | Specifies the users file containing user, PIN, and token information |
 | **OTPAuthMaxOffset** | Number   | 4           | No            | Maximum allowed offset from the expected token counter value |
 | **OTPAuthMaxLinger** | Number   | 600         | No            | Maximum allowed linger time in seconds |
+| **OTPAuthMaxIdle** | Number   | None         | No            | Maximum allowed idle time in seconds (alternative to **OTPAuthMaxLinger**) |
 | **OTPAuthLogoutOnIPChange** | Boolean  | Off         | No            | Auto-logout user if their IP address changes |
 | **OTPAuthPINAuthProvider** | List     | Empty       | No            | One or more [authentication providers](http://httpd.apache.org/docs/2.4/howto/auth.html) to be used for external PIN verification |
 | **OTPAuthMaxOTPFailure** | Number   | None        | No            | Maximum number of consecutive wrong OTP values before account is locked out |
@@ -73,9 +74,17 @@ This defines the maximum "linger time" during which a previously entered one-tim
 
 The default value for this directive is 600 seconds, i.e., ten minutes. This is probably too low for extensive browsing (forcing your users to enter a password every ten minutes may be annoying).
 
-Note that this is _not_ an idle time. It doesn't matter how active (or inactive) the user is during this time: the timer starts counting from the time the one-time password is first used and then continues to count up toward the limit. Once the linger time expires, the previously used one-time password is no longer accepted.
+Note that this is _not_ an idle time. It doesn't matter how active (or inactive) the user is during this time: the timer starts counting from the time the one-time password is first used and then continues to count up toward the limit. Once the linger time expires, the previously used one-time password is no longer accepted. If you prefer an idle time, use `OTPAuthMaxIdle` instead.
+
+Use of this directive is incompatible with `OTPAuthMaxIdle`; attempting to use both will result in an error.
 
 See [OneTimePasswords](OneTimePasswords) for more details about why a linger time is required for HTTP authentication.
+
+### OTPAuthMaxIdle
+
+This defines the maximum "idle time" for which a previously entered one-time password will remain valid if unused. This works just like `OTPAuthMaxLinger` except that the timer is reset after each request, so with frequent enough access the same one-time password could be used indefinitely.
+
+Use of this directive is incompatible with `OTPAuthMaxLinger`; attempting to use both will result in an error.
 
 ### OTPAuthLogoutOnIPChange
 
