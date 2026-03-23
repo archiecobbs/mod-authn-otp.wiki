@@ -2,6 +2,12 @@
 
 The **mod\_authn\_otp** module is an Apache [authentication provider](http://httpd.apache.org/docs/2.4/howto/auth.html). That basically means it knows how to retrieve the passwords corresponding to usernames when HTTP basic or digest authentication is performed.
 
+## Including the Module
+
+In order to tell Apache to load the `mod_authn_otp` Apache module, you'll need to add `LoadModule auth_otp` to your `http.conf`.
+
+Note that the module loading ordering matters; in particular, ensure `mod_authn_otp` comes _after_ `mod_ssl`.
+
 ## Configuring Apache
 
 As such, the first thing to do to enable one-time passwords is to tell Apache to use the **OTP** provider for authentication.
