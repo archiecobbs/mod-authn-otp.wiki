@@ -20,6 +20,8 @@ The Apache web server must have permission to create files in the same directory
 
 For example, on [openSuSE Linux](http://www.opensuse.org/) this means the file and parent directory should be owned by user `wwwrun` and group `www`.
 
+Normally **mod\_authn\_otp** creates new copies of this file using permissions mode `0600`, which means only the Unix owner can read the file. You can change that to `0660` to enable access by the Unix group also using the `OTPAuthUsersFileGroupReadable` directive.
+
 If it's not already obvious, because it contains sensitive security information **never put this file where it could be publicly visible**. For example, it should probably be in a directory that is only readable by the Apache process.
 
 ## Format

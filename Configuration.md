@@ -45,6 +45,7 @@ Finally, configure the **mod\_authn\_otp** specific directives:
 | **Directive** | **Type** | **Default** | **Required?** | **Description** |
 |:--------------|:---------|:------------|:--------------|:----------------|
 | **OTPAuthUsersFile** | File     |  _N/A_      | Yes           | Specifies the users file containing user, PIN, and token information |
+| **OTPAuthUsersFileGroupReadable** | Boolean     |  Off      | No           | Allow Unix group access to the users file |
 | **OTPAuthMaxOffset** | Number   | 4           | No            | Maximum allowed offset from the expected token counter value |
 | **OTPAuthMaxLinger** | Number   | 600         | No            | Maximum allowed linger time in seconds |
 | **OTPAuthMaxIdle** | Number   | None         | No            | Maximum allowed idle time in seconds (alternative to **OTPAuthMaxLinger**) |
@@ -63,6 +64,14 @@ This directive configures the **users file** which is plain text file that funct
 The system file permissions assigned to this file and its containing directory are important for proper operation. In order to function correctly, the Apache server must have permission to create files in the same directory as this file, and to delete (overwrite) this file with an updated copy.
 
 See the [UsersFile](UsersFile) wiki page for more information about its format and required permissions.
+
+### OTPAuthUsersFileGroupReadable
+
+**mod\_authn\_otp** updates the users file by writing an entirely new copy and replacing the original. Normally the permssions on the new copy are set to allow access only by the owner of the file, i.e., mode `0600`. Enabling this option changes that to also allow access by the file's group, i.e., mode `0660`.
+
+The default value for this directive is `Off`, which means the users file is readable only by the owner.
+
+This configuration directive is supported in versions 1.1.13 or later of **mod\_authn\_otp**.
 
 ### OTPAuthMaxOffset
 
