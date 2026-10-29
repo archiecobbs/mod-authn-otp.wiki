@@ -42,18 +42,24 @@ Note that the number of digits in a one-time password and the length of a single
 
 Finally, configure the **mod\_authn\_otp** specific directives:
 
-| **Directive** | **Type** | **Default** | **Required?** | **Description** |
-|:--------------|:---------|:------------|:--------------|:----------------|
-| **OTPAuthUsersFile** | File     |  _N/A_      | Yes           | Specifies the users file containing user, PIN, and token information |
-| **OTPAuthUsersFileGroupReadable** | Boolean     |  Off      | No           | Allow Unix group access to the users file |
-| **OTPAuthPINAuthProvider** | List     | Empty       | No            | One or more [authentication providers](http://httpd.apache.org/docs/2.4/howto/auth.html) to be used for external PIN verification |
-| **OTPAuthMaxOffset** | Number   | 4           | No            | Maximum allowed offset from the expected token counter value |
-| **OTPAuthMaxLinger** | Number   | 600         | No            | Maximum allowed linger time in seconds |
-| **OTPAuthMaxIdle** | Number   | None         | No            | Maximum allowed idle time in seconds (alternative to **OTPAuthMaxLinger**) |
-| **OTPAuthLogoutOnIPChange** | Boolean  | Off         | No            | Auto-logout user if their IP address changes |
-| **OTPAuthMaxOTPFailure** | Number   | None        | No            | Maximum number of consecutive wrong OTP values before account is locked out |
-| **OTPAuthFallThrough** | Boolean  | Off         | No            | Allow invalid login attempts to fall through to the next authorization provider |
-| **PINFakeBasicAuth** | Boolean | Off            | No            | Send the Username and PIN in a Basic Authentication Header for backend requests |
+| **Directive** | **Contexts** | **Type** | **Default** | **Required?** | **Description** |
+|:--------------|:-------------|:---------|:------------|:--------------|:----------------|
+| [**OTPAuthUsersFile**](#otpauthusersfile) | Directory | File     |  _N/A_      | Yes           | Specifies the users file containing user, PIN, and token information |
+| [**OTPAuthUsersFileGroupReadable**](#otpauthusersfilegroupreadable) | Both | Boolean     |  Off      | No           | Allow Unix group access to the users file |
+| [**OTPAuthPINAuthProvider**](#otpauthpinauthprovider) | Directory | List     | Empty       | No            | One or more [authentication providers](http://httpd.apache.org/docs/2.4/howto/auth.html). Required to use external PIN verification. |
+| [**OTPAuthMaxOffset**](#otpauthmaxoffset) | Both | Number   | 4           | No            | Maximum allowed offset from the expected token counter value |
+| [**OTPAuthMaxLinger**](#otpauthmaxlinger) | Both | Number   | 600         | No            | Maximum allowed linger time in seconds |
+| [**OTPAuthMaxIdle**](#otpauthmaxidle) | Both | Number   | None         | No            | Maximum allowed idle time in seconds (alternative to **OTPAuthMaxLinger**) |
+| [**OTPAuthLogoutOnIPChange**](#otpauthlogoutonipchange) | Both | Boolean  | Off         | No            | Auto-logout user if their IP address changes |
+| [**OTPAuthMaxOTPFailure**](#otpauthmaxotpfailure) | Both | Number   | None        | No            | Maximum number of consecutive wrong OTP values before account is locked out |
+| [**OTPAuthFallThrough**](#otpauthfallthrough) | Directory | Boolean  | Off         | No            | Allow invalid login attempts to fall through to the next authorization provider |
+| [**PINFakeBasicAuth**](#pinfakebasicauth) | Directory | Boolean | Off            | No            | Send the Username and PIN in a Basic Authentication Header for backend requests |
+
+Decoder for the values in the **Contexts** column:
+* **Directory**: Valid in **directory** contexts and in **.htaccess** when `AllowOverride AuthConfig` is set.
+* **Both**: Same as **Directory** but then add global server context and virtual hosts.
+
+Note: **Both** is only supported in versions versions 1.1.13 or later of **mod\_authn\_otp**.
 
 A detailed description of each directive follows.
 
