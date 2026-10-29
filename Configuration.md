@@ -46,11 +46,11 @@ Finally, configure the **mod\_authn\_otp** specific directives:
 |:--------------|:---------|:------------|:--------------|:----------------|
 | **OTPAuthUsersFile** | File     |  _N/A_      | Yes           | Specifies the users file containing user, PIN, and token information |
 | **OTPAuthUsersFileGroupReadable** | Boolean     |  Off      | No           | Allow Unix group access to the users file |
+| **OTPAuthPINAuthProvider** | List     | Empty       | No            | One or more [authentication providers](http://httpd.apache.org/docs/2.4/howto/auth.html) to be used for external PIN verification |
 | **OTPAuthMaxOffset** | Number   | 4           | No            | Maximum allowed offset from the expected token counter value |
 | **OTPAuthMaxLinger** | Number   | 600         | No            | Maximum allowed linger time in seconds |
 | **OTPAuthMaxIdle** | Number   | None         | No            | Maximum allowed idle time in seconds (alternative to **OTPAuthMaxLinger**) |
 | **OTPAuthLogoutOnIPChange** | Boolean  | Off         | No            | Auto-logout user if their IP address changes |
-| **OTPAuthPINAuthProvider** | List     | Empty       | No            | One or more [authentication providers](http://httpd.apache.org/docs/2.4/howto/auth.html) to be used for external PIN verification |
 | **OTPAuthMaxOTPFailure** | Number   | None        | No            | Maximum number of consecutive wrong OTP values before account is locked out |
 | **OTPAuthFallThrough** | Boolean  | Off         | No            | Allow invalid login attempts to fall through to the next authorization provider |
 | **PINFakeBasicAuth** | Boolean | Off            | No            | Send the Username and PIN in a Basic Authentication Header for backend requests |
@@ -72,6 +72,59 @@ See the [UsersFile](UsersFile) wiki page for more information about its format a
 The default value for this directive is `Off`, which means the users file is readable only by the owner.
 
 This configuration directive is supported in versions 1.1.13 or later of **mod\_authn\_otp**.
+
+### OTPAuthPINAuthProvider
+
+This directive configures the [authentication provider](http://httpd.apache.org/docs/2.4/howto/auth.html) list for external PIN verification. External PIN verification applies to any user who's PIN is set to `+` in the [UsersFile](UsersFile).
+
+**Note:** External PIN verification is not compatible with digest authentication or MOTP tokens. Users whose PINs are set to `+` in the [UsersFile](UsersFile) will not be able to authenticate using digest authentication or MOTP tokens.
+
+For example, to have all your PINs stored in `htpasswd`-style encrypted form in the file `/etc/pins` instead of in plaintext in the [UsersFile](UsersFile), you set all the PINs to `+` in the [UsersFile](UsersFile), and then configure Apache like this:
+```
+<Directory "/protected/stuff">
+    AuthType                basic
+    AuthName                "My Protected Area"
+    AuthBasicProvider       OTP
+    Require                 valid-user
+
+    OTPAuthUsersFile        "/etc/otp-users.txt"
+    OTPAuthPINAuthProvider  file
+    AuthUserFile            "/etc/pins"
+</Directory>
+```
+This can get a little confusing. Here the `AuthUserFile` directive is used to configure the `file` authentication provider, which is configured via `OTPAuthPINAuthProvider` as the external verification mechanism for PINs. The `file` authentication provider is _not_ used for HTTP Basic password verification; we've specified `OTP` for that instead via the `AuthBasicProvider` directive. Note that we could have chosen any other Apache authentication provider (other than `file`) for PIN verification; the only requirement is that it supports Basic authentication.
+
+To set a PIN in `/etc/pins`, you would use the `htpasswd` command like you normally would to set a password.
+
+Apache allows you to configure multiple authentication providers in the `AuthBasicProvider` directive along with the `OTP` provider. If you specify the same provider in the `AuthBasicProvider` directive (along with `OTP`) as well as in the `OTPAuthPINAuthProvider` directive, then there will be a configuration directive conflict. In other words, the other provider-specific configuration directives for that provider will get used twice, once for HTTP basic authentication and again for OTP PIN verification; this is probably not what you want.
+
+For example if you specified `AuthBasicProvider OTP file`, `OTPAuthPINAuthProvider file`, and `AuthUserFile "/etc/pins"`, then `/etc/pins` would be used both for normal HTTP basic authentication and OTP PIN verification, so a user could login with just their PIN (because the `file` provider would accept it).
+
+In order to avoid these problems, use authentication provider aliases (in Apache versions prior to 2.4, this functionality is provided by the [mod\_authn\_alias](http://httpd.apache.org/docs/2.4/mod/mod_authn_alias.html) module). Here is an example:
+
+```
+# Create the "my-pin" authn provider based on the "file" authn provider
+<AuthnProviderAlias file my-pin>
+    AuthUserfile            "/etc/otp-pins"
+</AuthnProviderAlias>
+
+# Create the "my-otp" authn provider based on "OTP" authn provider
+<AuthnProviderAlias OTP my-otp>
+    OTPAuthUsersFile        "/etc/otp-users.txt"
+    OTPAuthLogoutOnIPChange On
+    OTPAuthPINAuthProvider  my-pin
+</AuthnProviderAlias>
+
+# Protect directory using "my-otp" authn provider
+<Directory "/protected/stuff">
+    AuthType                basic
+    AuthName                "My Protected Area"
+    AuthBasicProvider       my-otp
+    Require                 valid-user
+</Directory>
+```
+
+This configuration directive is supported in versions 1.1.3 or later of **mod\_authn\_otp**.
 
 ### OTPAuthMaxOffset
 
@@ -110,57 +163,6 @@ Specify this setting as either `On` or `Off`. While the default value is `Off` f
 Note that in Apache 2.4.x and later, the IP address being checked is the originating user agent's IP address instead of the IP address of whatever machine connects to the server via TCP. This only matters if the client is behind a proxy, in which case these will be different. In Apache 2.2.x, we track the IP address of the proxy, whereas in Apache 2.4.x, we track the IP of the originating client ([more info here](http://httpd.apache.org/docs/2.4/developer/new_api_2_4.html#upgrading)).
 
 This configuration directive is supported in versions 1.1.2 or later of **mod\_authn\_otp**.
-
-### OTPAuthPINAuthProvider
-
-This directive configures the [authentication provider](http://httpd.apache.org/docs/2.4/howto/auth.html) list for external PIN verification. External PIN verification applies to any user who's PIN is set to `+` in the [UsersFile](UsersFile).
-
-**Note:** External PIN verification is not compatible with digest authentication or MOTP tokens. Users whose PINs are set to `+` in the [UsersFile](UsersFile) will not be able to authenticate using digest authentication or MOTP tokens.
-
-For example, to have all your PINs stored in `htpasswd`-style encrypted form in the file `/etc/pins` instead of in plaintext in the [UsersFile](UsersFile), you set all the PINs to `+` in the [UsersFile](UsersFile), and then configure Apache like this:
-```
-<Directory "/protected/stuff">
-    AuthType                basic
-    AuthName                "My Protected Area"
-    AuthBasicProvider       OTP
-    Require                 valid-user
-
-    OTPAuthUsersFile        "/etc/otp-users.txt"
-    OTPAuthPINAuthProvider  file
-    AuthUserFile            "/etc/pins"
-</Directory>
-```
-This can get a little confusing. Here the `AuthUserFile` directive is used to configure the `file` authentication provider, which is configured via `OTPAuthPINAuthProvider` as the external verification mechanism for PINs. The `file` authentication provider is _not_ used for HTTP Basic password verification; we've specified `OTP` for that instead via the `AuthBasicProvider` directive. Note that we could have chosen any other Apache authentication provider besides `file` for PIN verification.
-
-To set a PIN in `/etc/pins`, you would use the `htpasswd` command like you normally would to set a password.
-
-Apache allows you to configure multiple authentication providers in the `AuthBasicProvider` directive along with the `OTP` provider. If you specify the same provider in the `AuthBasicProvider` directive (along with `OTP`) as well as in the `OTPAuthPINAuthProvider` directive, then there will be a configuration directive conflict. In other words, the other provider-specific configuration directives for that provider will get used twice, once for HTTP basic authentication and again for OTP PIN verification; this is probably not what you want. For example if you specified `AuthBasicProvider OTP file`, `OTPAuthPINAuthProvider file`, and `AuthUserFile "/etc/pins"`, then `/etc/pins` would be used both for normal HTTP basic authentication and OTP PIN verification, so a user could login with just their PIN (because the `file` provider would accept it).
-
-In order to avoid these problems, use authentication provider aliases (in Apache versions prior to 2.4, this functionality is provided by the [mod\_authn\_alias](http://httpd.apache.org/docs/2.4/mod/mod_authn_alias.html) module). Here is an example:
-
-```
-# Create the "my-pin" authn provider based on the "file" authn provider
-<AuthnProviderAlias file my-pin>
-    AuthUserfile            "/etc/otp-pins"
-</AuthnProviderAlias>
-
-# Create the "my-otp" authn provider based on "OTP" authn provider
-<AuthnProviderAlias OTP my-otp>
-    OTPAuthUsersFile        "/etc/otp-users.txt"
-    OTPAuthLogoutOnIPChange On
-    OTPAuthPINAuthProvider  my-pin
-</AuthnProviderAlias>
-
-# Protect directory using "my-otp" authn provider
-<Directory "/protected/stuff">
-    AuthType                basic
-    AuthName                "My Protected Area"
-    AuthBasicProvider       my-otp
-    Require                 valid-user
-</Directory>
-```
-
-This configuration directive is supported in versions 1.1.3 or later of **mod\_authn\_otp**.
 
 ### OTPAuthMaxOTPFailure
 
